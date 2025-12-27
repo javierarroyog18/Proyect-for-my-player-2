@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Aventura: Escena Retro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F472B6","primary-dark": "#DB2777","page-bg": "#FFF0F5","card-bg": "#FFFFFF",
+                        "dialogue-bg": "#EEF2FF","dialogue-border": "#A5B4FC","text-main": "#4C1D3D","text-body": "#835973","retro-border": "#FDA4AF","btn-edit-bg": "#FEF9C3","btn-edit-border": "#FDE047","btn-edit-text": "#854D0E",},
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"],
+                        "pixel": ["Courier New", "monospace"]},
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem", "none": "0"},
+                },
+            },
+        }
+    </script>
+<style>.scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(244, 114, 182, 0.15) 50%,
+                rgba(244, 114, 182, 0.15)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }.pixel-border {
+            box-shadow: 
+                -4px 0 0 0 #F472B6,
+                4px 0 0 0 #F472B6,
+                0 -4px 0 0 #F472B6,
+                0 4px 0 0 #F472B6;
+            margin: 4px;
+        }
+        .pixel-btn-shadow {
+            box-shadow: 0 4px 0 0 rgba(219, 39, 119, 0.2);
+            transition: all 0.1s;
+        }
+        .pixel-btn-shadow:active {
+            box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.2);
+            transform: translateY(4px);
+        }@keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-page-bg text-text-main font-display overflow-x-hidden">
+<div class="relative min-h-screen flex flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-page-bg border-x-4 border-pink-100">
+<div class="absolute inset-0 z-0 opacity-30 pointer-events-none" style="background-size: 40px 40px; background-image: linear-gradient(to right, #F9A8D4 1px, transparent 1px), linear-gradient(to bottom, #F9A8D4 1px, transparent 1px);">
+</div>
+<header class="relative z-10 sticky top-0 bg-white/90 backdrop-blur-sm border-b-4 border-pink-200 p-4 pb-2 flex justify-between items-center">
+<button class="flex size-10 items-center justify-center rounded bg-pink-50 hover:bg-pink-100 transition-colors text-primary-dark">
+<span class="material-symbols-outlined font-bold">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Mundo 1-3</span>
+<h2 class="text-sm font-bold leading-tight text-text-main">Nuestra Historia</h2>
+</div>
+<button class="flex size-10 items-center justify-center rounded bg-pink-50 hover:bg-pink-100 transition-colors text-primary pixel-btn-shadow active:translate-y-1 active:shadow-none">
+<span class="material-symbols-outlined filled">favorite</span>
+</button>
+</header>
+<main class="relative z-10 flex-1 overflow-y-auto pb-56 no-scrollbar">
+<div class="mt-4 px-4">
+<div class="relative rounded-lg border-4 border-primary/40 overflow-hidden shadow-sm bg-white">
+<div class="absolute inset-0 z-20 scanlines opacity-50"></div>
+<div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+<div class="snap-center shrink-0 w-full relative aspect-[4/3]">
+<div class="w-full h-full bg-center bg-cover" data-alt="Couple laughing in front of neon arcade games" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJhLYIwlbLBXgHVnagYG18k88259HNiZMfRuQ3WON-fFGKTEwsbKcYkk2_0fBjQzbkUTWLPHoiOHOTQtIt-ihPBWO-eP8KjhpeKf2hG0A_HSoLvuiYBBqTI3v2yLgiyCdCtkPB2EnG6J_CEa-GYn71IWzVLl6_dvNfY3LIxrn1RRufJYZCyYlBn2fmd8NTQeZtA38RH-P2LfGXhJoLbfn2z2gKCe6XZwV4eG_TfyxXb9hyoYFfiWYkcAKAGFtVKrI_tHDkfQ07LBf9");'></div>
+<div class="absolute bottom-2 right-2 bg-white/80 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-mono text-primary-dark font-bold border border-pink-200">IMG_001.JPG</div>
+</div>
+<div class="snap-center shrink-0 w-full relative aspect-[4/3]">
+<div class="w-full h-full bg-center bg-cover" data-alt="Close up of two hands holding arcade tickets" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFpZcXxQiQOXP6l0GRWSx9y9Lq3VB9sAUPcxZtn_CrV4qsPbfaAq4thSFwnyKgMFrlafUVcnHWgv1H7UQFjYtLl2FaqSr9eX0VIMqf8DjyRCQRNKQl7G4xqGE5PtL0Nv3soobEtC0jOz7d_1_FxbP-uhkFkrkIvWYXvIWsxx0StqeMn5HyCvFN9iPTK48K4UCD7u4TcrHIBqIAoI7pjWfD95bzrh2CH1ckulrzt6Q5tZYZtfmtdUdFkeqeOxDE2YLl12JJsNS9g5qo");'></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-30">
+<div class="w-2 h-2 bg-primary rounded-none shadow-[1px_1px_0_rgba(0,0,0,0.1)]"></div>
+<div class="w-2 h-2 bg-white rounded-none shadow-[1px_1px_0_rgba(0,0,0,0.1)]"></div>
+</div>
+</div>
+</div>
+<div class="px-4 mt-6">
+<div class="border-l-4 border-primary pl-4 py-1 mb-4">
+<p class="text-primary text-xs font-bold font-mono tracking-widest mb-1 uppercase">
+                        FECHA: 2021-12-04
+                        <span class="ml-2 text-pink-300">|</span>
+<span class="ml-2 text-pink-300">LUGAR: CENTRO</span>
+</p>
+<h1 class="text-2xl md:text-3xl font-bold text-text-main leading-none tracking-tight">Cita en los Arcades</h1>
+</div>
+<div class="relative bg-card-bg p-5 rounded-lg shadow-sm border border-pink-100">
+<p class="text-text-body text-base leading-relaxed font-normal">
+                        Estaba lloviendo, pero no nos importó. Pasamos 3 horas intentando ganar ese peluche. Las luces de neón se reflejaban en los charcos, haciendo que todo pareciera un videojuego retro. Recuerdo cuánto te reíste cuando se me cayó el helado. La mejor noche de todas.
+                    </p>
+<div class="mt-6 flex gap-3 border-t border-pink-50 pt-4">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-pink-50 rounded text-xs font-bold text-pink-800">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+                            3h 42m
+                        </div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-indigo-50 rounded text-xs font-bold text-indigo-600">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                            +50 XP
+                        </div>
+</div>
+</div>
+<div class="h-8"></div> 
+</div>
+</main>
+<footer class="absolute bottom-0 left-0 w-full z-20 pointer-events-none">
+<div class="relative w-full flex flex-col items-start px-2 pb-4 pt-12 bg-gradient-to-t from-page-bg via-page-bg/95 to-transparent">
+<div class="pointer-events-auto absolute -top-10 right-4 w-28 h-28 z-30 animate-bounce" style="animation-duration: 3s;">
+<div class="w-full h-full bg-contain bg-no-repeat bg-bottom drop-shadow-[0_4px_0_rgba(0,0,0,0.1)]" data-alt="Pixel art avatar of a boy character with messy hair smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCnLR7aLerA5yQmfAQMvKTm0Ahx2Atfq-cSNjhF9fFvoVOftw7u-eGLC2n9HI_K-cgyHxNEuiTVAjErNF8ODHk3KUcIMgx74Y7dpOg8J8XMiR09VTzohv-vT8bf-i1cpzfh6NmKawlj2g8FY-VCNxs3DDqZp1NUHMgfjhqzNrFPClNHFOZ6NQ0pJpRN5sURXWSQbYdHExdX6uG3XtMoU3gMjrBSfElekMLTipfUPgGhrcB_GiGQegE-Pbepm52Kz5GF13GuhHtMoT9R'); filter: contrast(1.1) brightness(1.05);">
+</div>
+</div>
+<div class="pointer-events-auto w-full relative bg-dialogue-bg border-4 border-dialogue-border rounded-lg shadow-lg p-4 min-h-[140px] flex flex-col">
+<div class="absolute -top-3 left-4 bg-primary text-white text-xs font-bold px-3 py-1 border-2 border-white shadow-sm uppercase tracking-wider rounded-full">
+                        Novio Dice:
+                    </div>
+<div class="flex-1 mt-2">
+<p class="text-indigo-900 font-mono text-sm sm:text-base leading-relaxed tracking-wide">
+                            "¡Aún guardo el ticket de esa noche! <span class="text-primary font-bold">♥</span> Deberíamos volver y tratar de superar el récord."<span class="inline-block w-2 h-4 bg-primary ml-1 align-middle cursor-blink"></span>
+</p>
+</div>
+<div class="self-end mt-1 animate-pulse">
+<span class="material-symbols-outlined text-primary text-3xl drop-shadow-sm">arrow_drop_down_circle</span>
+</div>
+</div>
+<div class="pointer-events-auto w-full flex justify-between gap-3 mt-3 px-1">
+<button class="flex-1 bg-btn-edit-bg border-b-4 border-btn-edit-border text-btn-edit-text py-3 rounded-lg font-bold text-sm uppercase tracking-wider active:border-b-0 active:translate-y-1 transition-all flex items-center justify-center gap-2 group shadow-sm hover:bg-yellow-50">
+<span class="material-symbols-outlined text-lg group-hover:scale-110 transition-transform">edit_square</span>
+                        Editar
+                    </button>
+<button class="flex-1 bg-primary border-b-4 border-primary-dark text-white py-3 rounded-lg font-bold text-sm uppercase tracking-wider active:border-b-0 active:translate-y-1 transition-all flex items-center justify-center gap-2 group shadow-sm hover:bg-pink-400">
+<span class="material-symbols-outlined text-lg group-hover:scale-110 transition-transform">ios_share</span>
+                        Compartir
+                    </button>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

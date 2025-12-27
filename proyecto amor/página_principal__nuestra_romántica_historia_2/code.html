@@ -1,0 +1,264 @@
+<html lang="es"><head><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mantenimiento: Premios Románticos</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF94C2", // Soft Pink
+                        "primary-dark": "#FF70AB", // Darker pink for text/borders
+                        "secondary": "#A2D2FF", // Soft Blue
+                        "accent": "#FFC8DD", // Pastel Pink
+                        "background-light": "#FFF0F5", // Lavender Blush
+                        "background-dark": "#FFF0F5", // Replacing dark background with light
+                        "card-bg": "#FFFFFF", 
+                        "border-color": "#FFB7B2", // Soft peach border
+                        "text-main": "#5D576B", // Soft dark grey/purple for readability
+                        "success": "#A7E8BD", // Pastel Green
+                        "warning": "#FFE5A0", // Pastel Yellow
+                        "danger": "#FFADAD", // Pastel Red
+                    },
+                    fontFamily: {
+                        "display": ["VT323", "monospace"], // Retro pixel font
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem", 
+                        "lg": "0.5rem", 
+                        "xl": "1rem", 
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'pastel-gradient': 'linear-gradient(to bottom, #FFF0F5 0%, #E0F7FA 100%)',
+                    },
+                    boxShadow: {
+                        'pixel': '2px 2px 0px 0px rgba(0,0,0,0.1)',
+                        'pixel-lg': '4px 4px 0px 0px rgba(0,0,0,0.1)',
+                        'pixel-active': 'inset 2px 2px 0px 0px rgba(0,0,0,0.1)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pixelated {
+            image-rendering: pixelated;
+        }
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.05) 50%,rgba(0,0,0,0.05)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .font-pixel {
+            font-family: 'VT323', monospace;
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB7B2; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF94C2; 
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light font-sans antialiased overflow-x-hidden text-text-main h-full">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-pastel-gradient border-x border-border-color">
+<div class="absolute inset-0 z-10 scanlines pointer-events-none h-full w-full"></div>
+<header class="relative z-20 flex items-center justify-between p-4 pb-2 pt-6 bg-white/50 backdrop-blur-sm border-b border-border-color">
+<button class="text-text-main hover:text-primary-dark transition-colors flex size-10 items-center justify-center rounded border-2 border-border-color bg-white shadow-pixel active:shadow-pixel-active active:translate-y-0.5">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h2 class="text-primary-dark text-xl font-pixel font-bold tracking-widest uppercase mb-0.5 drop-shadow-sm">CONFIG. PREMIOS</h2>
+<div class="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full"></div>
+</div>
+<button class="text-text-main hover:text-success transition-colors flex size-10 items-center justify-center rounded border-2 border-border-color bg-white shadow-pixel active:shadow-pixel-active active:translate-y-0.5">
+<span class="material-symbols-outlined">add</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col relative z-20 px-4 pt-4 pb-8 gap-4 overflow-y-auto">
+<div class="bg-white/80 border-2 border-border-color rounded-lg p-3 shadow-pixel mb-2">
+<div class="flex justify-between items-center text-sm font-pixel text-xl">
+<span class="text-text-main">TOTAL PREMIOS:</span>
+<span class="text-primary-dark font-bold">04</span>
+</div>
+<div class="w-full bg-background-light h-2 mt-2 rounded-full overflow-hidden border border-border-color">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+<div class="bg-white border-2 border-border-color rounded-lg p-3 shadow-pixel relative overflow-hidden group">
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-primary/20 border-2 border-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary-dark">favorite</span>
+</div>
+<div>
+<h3 class="font-pixel text-2xl leading-none text-text-main font-bold tracking-wide">TESORERÍA</h3>
+<p class="text-[10px] text-text-main/60 font-sans uppercase tracking-wider font-bold">Gestión de Puntos de Amor</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 bg-pink-50 px-2 py-0.5 rounded border border-primary/50">
+<span class="material-symbols-outlined text-primary text-sm">favorite</span>
+<span class="font-pixel text-xl font-bold text-text-main leading-none pt-0.5">1,250</span>
+</div>
+</div>
+</div>
+<div class="bg-background-light border-2 border-dashed border-border-color rounded p-3 flex flex-col gap-2 relative z-10">
+<label class="block text-[10px] font-bold text-text-main uppercase font-pixel tracking-wide flex justify-between">
+<span>Añadir Puntos</span>
+<span class="text-primary-dark">Max: 999</span>
+</label>
+<div class="flex gap-2 flex-col sm:flex-row">
+<div class="relative flex-1">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
+<span class="material-symbols-outlined text-border-color text-[18px]">add_circle</span>
+</div>
+<input class="w-full bg-white border-2 border-border-color focus:border-primary rounded pl-8 pr-2 py-1.5 text-lg focus:ring-0 outline-none font-pixel text-text-main placeholder-text-main/30 transition-colors" placeholder="000" type="number"/>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white border-2 border-primary-dark h-[40px] px-3 rounded shadow-pixel active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-1 shrink-0 w-full sm:w-auto">
+<span class="font-pixel text-xl pt-1">AÑADIR PUNTOS DE AMOR</span>
+</button>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -right-2 -bottom-2 text-primary/10 text-[80px] z-0 rotate-12 pointer-events-none">favorite_border</span>
+</div>
+<div class="space-y-3">
+<div class="group relative bg-white border-2 border-border-color rounded-lg p-3 shadow-pixel hover:shadow-pixel-lg transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="size-12 rounded bg-accent/20 border-2 border-accent flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-dark" style="font-size: 24px;">local_cafe</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-pixel text-2xl leading-none text-text-main font-bold truncate">Desayuno en la Cama</h3>
+<div class="flex gap-1 ml-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-6 bg-secondary/20 hover:bg-secondary text-secondary hover:text-white rounded border border-secondary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">edit</span>
+</button>
+<button class="size-6 bg-danger/20 hover:bg-danger text-danger hover:text-white rounded border border-danger flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">delete</span>
+</button>
+</div>
+</div>
+<p class="text-xs text-text-main/70 font-sans line-clamp-2">Vale por un desayuno completo servido en la cama un domingo por la mañana. Incluye mimos.</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-warning/30 text-text-main border border-warning font-pixel uppercase tracking-wide">RAREZA: COMÚN</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative bg-white border-2 border-border-color rounded-lg p-3 shadow-pixel hover:shadow-pixel-lg transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="size-12 rounded bg-secondary/20 border-2 border-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-size: 24px;">movie</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-pixel text-2xl leading-none text-text-main font-bold truncate">Noche de Cine</h3>
+<div class="flex gap-1 ml-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-6 bg-secondary/20 hover:bg-secondary text-secondary hover:text-white rounded border border-secondary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">edit</span>
+</button>
+<button class="size-6 bg-danger/20 hover:bg-danger text-danger hover:text-white rounded border border-danger flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">delete</span>
+</button>
+</div>
+</div>
+<p class="text-xs text-text-main/70 font-sans line-clamp-2">Elección libre de película + palomitas caseras y refrescos. Sin quejas sobre el género.</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary/30 text-text-main border border-secondary font-pixel uppercase tracking-wide">RAREZA: RARA</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative bg-white border-2 border-border-color rounded-lg p-3 shadow-pixel hover:shadow-pixel-lg transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="size-12 rounded bg-primary/20 border-2 border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-size: 24px;">spa</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-pixel text-2xl leading-none text-text-main font-bold truncate">Masaje de Espalda</h3>
+<div class="flex gap-1 ml-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-6 bg-secondary/20 hover:bg-secondary text-secondary hover:text-white rounded border border-secondary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">edit</span>
+</button>
+<button class="size-6 bg-danger/20 hover:bg-danger text-danger hover:text-white rounded border border-danger flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">delete</span>
+</button>
+</div>
+</div>
+<p class="text-xs text-text-main/70 font-sans line-clamp-2">30 minutos de masaje relajante con aceites esenciales y música suave.</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/30 text-text-main border border-primary font-pixel uppercase tracking-wide">RAREZA: ÉPICA</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative bg-background-light border-2 border-dashed border-primary-dark/50 rounded-lg p-3 shadow-inner">
+<div class="absolute -top-3 left-3 bg-primary-dark text-white text-[10px] px-2 py-0.5 rounded font-pixel uppercase tracking-wider">Editando</div>
+<form class="flex flex-col gap-3 mt-1">
+<div>
+<label class="block text-[10px] font-bold text-text-main uppercase mb-1 font-pixel tracking-wide">Título</label>
+<input class="w-full bg-white border-2 border-border-color rounded px-2 py-1 text-sm focus:border-primary focus:ring-0 font-sans text-text-main placeholder-text-main/40" type="text" value="Cena Romántica"/>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-text-main uppercase mb-1 font-pixel tracking-wide">Descripción</label>
+<textarea class="w-full bg-white border-2 border-border-color rounded px-2 py-1 text-sm focus:border-primary focus:ring-0 font-sans text-text-main placeholder-text-main/40 resize-none" rows="2">Vale por una cena en nuestro restaurante favorito o preparada en casa.</textarea>
+</div>
+<div class="flex gap-2 mt-1">
+<button class="flex-1 bg-success text-white border-2 border-success-dark hover:bg-success/90 font-pixel text-lg py-1 rounded shadow-pixel active:translate-y-0.5 active:shadow-none transition-all uppercase" type="button">
+                                Guardar
+                            </button>
+<button class="flex-1 bg-white text-text-main border-2 border-border-color hover:bg-gray-50 font-pixel text-lg py-1 rounded shadow-pixel active:translate-y-0.5 active:shadow-none transition-all uppercase" type="button">
+                                Cancelar
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<footer class="relative z-20 p-4 bg-white/50 backdrop-blur-sm border-t border-border-color flex justify-between items-center gap-4">
+<button class="flex-1 bg-white hover:bg-gray-50 text-text-main border-2 border-border-color rounded-lg h-12 flex items-center justify-center gap-2 shadow-pixel active:shadow-pixel-active active:translate-y-0.5 transition-all group">
+<span class="material-symbols-outlined text-border-color group-hover:text-primary-dark">settings_backup_restore</span>
+<span class="font-pixel text-xl pt-1">RESTAURAR</span>
+</button>
+<button class="flex-[2] bg-primary hover:bg-primary-dark text-white border-2 border-primary-dark rounded-lg h-12 flex items-center justify-center gap-2 shadow-pixel active:shadow-pixel-active active:translate-y-0.5 transition-all">
+<span class="material-symbols-outlined">save</span>
+<span class="font-pixel text-xl pt-1">GUARDAR CAMBIOS</span>
+</button>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galería: Recuerdos Pixel Art</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ffb7d2", // Pastel Pink (lighter)
+              "primary-dark": "#ff9ebb", // Slightly darker pastel pink
+              "primary-content": "#831843", // Dark Pink for text on primary buttons
+              "secondary": "#d8b4fe", // Pastel Lavender
+              "secondary-content": "#5b21b6",
+              "accent-yellow": "#fef08a", // Pastel Yellow
+              "accent-blue": "#bfdbfe", // Pastel Blue
+              "background-light": "#fff5f9", // Very light Lavender Blush
+              "surface": "#ffffff", // White
+              "surface-border": "#fbcfe8", // Pink 200 (Pastel border)
+              "text-main": "#831843", // Pink 900 (Deep warm color for main text)
+              "text-muted": "#be185d", // Pink 700
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+                "DEFAULT": "0.25rem", 
+                "sm": "0.125rem", 
+                "md": "0.375rem",
+                "lg": "0.5rem", 
+                "xl": "0.75rem", 
+                "full": "9999px"
+            },
+            boxShadow: {
+                // Soft pastel pixel shadows
+                'pixel': '4px 4px 0px 0px #fbcfe8',
+                'pixel-sm': '2px 2px 0px 0px #fbcfe8',
+                'pixel-primary': '4px 4px 0px 0px #f9a8d4',
+            }
+          },
+        },
+      }
+    </script>
+<style>.pixel-border {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        .text-shadow-retro {
+            text-shadow: 1px 1px 0px #fce7f3;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display text-text-main overflow-x-hidden min-h-screen pb-24">
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b-4 border-surface-border">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="group flex items-center justify-center size-10 bg-surface rounded shadow-pixel-sm active:translate-y-0.5 active:shadow-none transition-all border-2 border-surface-border">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary-dark transition-colors">arrow_back</span>
+</button>
+<div class="text-center">
+<h1 class="text-xs font-extrabold tracking-widest uppercase text-text-main text-shadow-retro">Galería: Recuerdos Pixel Art</h1>
+<p class="text-[10px] font-bold text-text-muted/80">Mundo 1-4</p>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary-dark text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-primary-dark text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-primary-dark text-[20px]" style="font-variation-settings: 'FILL' 0.5;">favorite</span>
+</div>
+</div>
+</header>
+<main class="flex flex-col w-full max-w-md mx-auto relative">
+<div class="px-4 pt-6 pb-2">
+<h2 class="text-3xl font-extrabold leading-tight text-text-main mb-1">
+                Recuerdos <br/><span class="text-primary-dark drop-shadow-sm">Desbloqueados</span>
+</h2>
+<p class="text-text-muted text-sm font-medium font-body leading-relaxed">
+                Cada foto es un checkpoint en nuestra aventura juntos.
+            </p>
+</div>
+<div class="px-4 py-4">
+<button class="w-full relative overflow-hidden group bg-primary hover:bg-primary-dark transition-colors duration-200 text-primary-content font-bold py-3 px-6 rounded shadow-pixel-primary active:shadow-none active:translate-y-1 flex items-center justify-center gap-3 border-2 border-white/60">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/pixel-weave.png')] opacity-20"></div>
+<span class="material-symbols-outlined text-2xl">add_a_photo</span>
+<span class="uppercase tracking-wider text-sm">Guardar Nuevo Recuerdo</span>
+</button>
+<p class="text-[11px] text-center text-text-muted/90 mt-2 px-2 font-medium leading-tight">
+        Sube fotos o videos para asociarlos a una aventura existente o crea una nueva con fecha y descripción.
+    </p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-3 px-4 py-2 mb-2">
+<div class="h-px flex-1 bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+<h3 class="text-sm font-extrabold uppercase tracking-widest text-primary-content bg-white px-3 py-1 rounded border border-surface-border shadow-sm">
+                    Nivel 3: El Presente
+                </h3>
+<div class="h-px flex-1 bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+</div>
+<div class="grid grid-cols-2 gap-3 px-4">
+<div class="group relative aspect-square bg-white rounded-lg border-2 border-surface-border overflow-hidden shadow-pixel-sm cursor-pointer hover:border-primary transition-colors">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Couple laughing together during sunset hike" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDbiITbGfOqx3YQxnEM9r912mf6ITIR3g2XLQu8tF6eDPRsscllgewrL7RoBwNLTJ04Gehvoi1X1LHSNJwG6VsTkpLmocSApEe-gZenyRQgNVNrAssi8f08HtqETNK3u-Hva7U91K70i9DM9LrVykRteFFCBAdKhvkElLPY6zycRGd3IUYafoMFbDi5v2tL549duJrGkV4eDCctyCtreLYOYc718Sozih0dX109cB2_5r-T7kSxAkkpfXdkHJeMo0KucvTl_-Zhc0_');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-text-main/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+<p class="text-white text-xs font-bold font-body truncate">Caminata al atardecer</p>
+<p class="text-white/80 text-[10px] uppercase tracking-wider">Ayer</p>
+</div>
+<div class="absolute top-2 right-2 bg-white/30 backdrop-blur-md rounded p-1 border border-white/40">
+<span class="material-symbols-outlined text-white text-[16px]">image</span>
+</div>
+</div>
+<div class="group relative aspect-square bg-white rounded-lg border-2 border-surface-border overflow-hidden shadow-pixel-sm cursor-pointer hover:border-primary transition-colors">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Two colorful cocktails on a wooden table at a bar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOfdVUtTUNqQUUI0kFdl0ZltXl0EQRqf9Ne2zR-gwaX9gzXv9vhd7XRIS_4TfrTRtIxjgB9GzbgXY-FM3y6Q4QOklHXh8Lh0u_KQtVeLxDgv-mcxX_3jIBUy2aiUr1JNHgZRb6ZxuXfuBRRczxI2xSXbVNe0WEQe7BLnlMC7EhUlpMY4uZM11ATOe31IzAcIzUMNmjNa5WdV5rCbhv_pNBcfWt4d4BHbewW9euRxBpR6hMsYFE9pJfiD4MoMq1mmdPytZJoXe1PHjY');"></div>
+<div class="absolute inset-0 bg-primary/30 group-hover:bg-transparent transition-colors"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-primary/90 rounded-full p-2 shadow-lg backdrop-blur-sm group-hover:scale-110 transition-transform border border-white/20">
+<span class="material-symbols-outlined text-primary-content text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<div class="flex items-center gap-3 px-4 py-2 mb-2">
+<div class="h-px flex-1 bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+<h3 class="text-sm font-extrabold uppercase tracking-widest text-secondary-content">
+                    Nivel 2: Aniversario
+                </h3>
+<div class="h-px flex-1 bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+</div>
+<div class="grid grid-cols-3 gap-2 px-4">
+<div class="relative aspect-square bg-white rounded-lg border-2 border-secondary/50 overflow-hidden shadow-pixel-sm">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Hands holding each other with engagement rings" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBh-6lLg-q2gJQ3vIeG28RhpM0W0z7ga6NOrSLWWrRsqA-fF6Nwk63j-GauftPaEA8w8UwfadJwUa6XtncTQUIFHZnECIqBiklOK_8ZK0iKcsi4Ge9DHFSnPEc6P6TCK7UlgSYRBJMuVsRTu7iHwij93LBbuKH2NltZcDqU_FWcAXxO1fq0BqjO2KmIGSlWXmJV9ZKzbNbIAtrDuZCCvss5YBsfLNrdZNMgX6J3eH1roa8stURUz2r4Tng4tWNoXm5UO7XbENOgqMzx');"></div>
+</div>
+<div class="relative aspect-square bg-white rounded-lg border-2 border-surface-border overflow-hidden shadow-pixel-sm opacity-90 hover:opacity-100 transition-opacity">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Fancy dinner plate with candlelight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1_b-nw5DX_Vv6zIXH9gyEX9-kG6bNDaZb3RBp5n5LEC1h2vpsuo8H9Zv6Au_wv-QkRh2-utkxp_yYW597ttUzYR1liq1q0NZytP6NkrZEiSjuLgooeZuZkSG-XzsMzroeHrDnrUlTX6IR53M1t1dloQqOt_NiWcbsvt2U2sii1gcRPtZ8tjm_14aoXt49W4eHcIVSJfcbhIdRUH8BZ-SvmS4E3GTZOUhMLT9xFM8eC5MOgV9re6HaligeHJg6eaWMs3uE03oH26p5');"></div>
+</div>
+<div class="relative aspect-square bg-white rounded-lg border-2 border-surface-border overflow-hidden shadow-pixel-sm opacity-90 hover:opacity-100 transition-opacity">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Polaroid photos hanging on a string with fairy lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCH1lzq3OiKWDlFVDvvbixTgUX59Ku7iKzo0YtCGohf4goC_P9xnWU1q6xfXe1jNR_ajr-r5h10dztQhL7DsmMPBTgOluQUtONMp7XM1jFuzej4iX1v3oI68872QStBXIUy3ps7YrNWeLF_EOxQLwQpG-Y5ATI6yZkwG2zEUXQZnjSoGFm0UdS6cH_kOc9BwriI9KdrUYa1wDiCJM_Mq7Cxvx28j6yKm924sRezdcZndQGFQWqaMO38oQYrdD861RdWEIRvZSk0X4q6');"></div>
+</div>
+</div>
+<div class="mx-4 mt-3 bg-white border-2 border-surface-border p-3 rounded-lg shadow-pixel-sm relative">
+<div class="absolute -top-1 -left-1 w-2 h-2 bg-secondary"></div>
+<div class="absolute -bottom-1 -right-1 w-2 h-2 bg-secondary"></div>
+<div class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-accent-yellow mt-1 drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<h4 class="text-text-main font-bold text-sm uppercase mb-1">Logro Desbloqueado</h4>
+<p class="text-text-muted text-xs font-body leading-relaxed">
+                            "Un año de locuras". Completamos la misión de sobrevivir 365 días sin aburrirnos. Recompensa: Cena elegante.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 mb-8">
+<div class="flex items-center gap-3 px-4 py-2 mb-2">
+<div class="h-px flex-1 bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+<h3 class="text-sm font-extrabold uppercase tracking-widest text-accent-blue font-outline-1" style="-webkit-text-stroke: 0.5px #60a5fa;">
+                    Nivel 1: El Inicio
+                </h3>
+<div class="h-px flex-1 bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+</div>
+<div class="grid grid-cols-2 gap-3 px-4">
+<div class="relative aspect-[4/3] col-span-2 bg-white rounded-lg border-2 border-surface-border overflow-hidden shadow-pixel-sm">
+<div class="absolute inset-0 bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-500" data-alt="Group of friends at a concert with confetti in the air" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIrxIXYjYaBFAXmO4m3MsUEwTMFNNI540Dj5sEdXZ5F0fEe7_7hDu73wzzIb6Ah0IbKr1EBWdXH5u2v5DVuH6maM-YOM1MatU0WhwERQC_51JCdDd2EUOPuxfK7Q5FsJhdNs4pJTcggMPMKirUGxFV1z-o8AygwZgMz7XrlNuymZxfeNaeGBI6yeSLBTNq-ioana6TG6NryXxQUF3LcwccSiJFSpX3JWKzrfLlVCPXenpOqUTYWGTbY6pAwsWhyXfd7mvr6DS2gscJ');"></div>
+<div class="absolute bottom-2 left-2 bg-text-main/80 px-2 py-1 rounded backdrop-blur-md border border-white/20">
+<p class="text-xs text-white font-bold">La primera cita</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-4 left-4 right-4 bg-white/90 backdrop-blur-lg border-2 border-surface-border rounded-xl shadow-pixel p-1 z-50">
+<ul class="flex justify-around items-center">
+<li>
+<a class="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-background-light group transition-colors" href="#">
+<span class="material-symbols-outlined text-text-muted/60 group-hover:text-primary-dark transition-colors">map</span>
+<span class="text-[10px] uppercase font-bold text-text-muted/60 group-hover:text-primary-dark">Mapa</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 p-2 rounded-lg bg-background-light shadow-inner group transition-colors -mt-4 mb-2 border border-surface-border" href="#">
+<span class="material-symbols-outlined text-primary-dark fill-current" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[10px] uppercase font-bold text-primary-dark">Galería</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-background-light group transition-colors" href="#">
+<span class="material-symbols-outlined text-text-muted/60 group-hover:text-primary-dark transition-colors">stadia_controller</span>
+<span class="text-[10px] uppercase font-bold text-text-muted/60 group-hover:text-primary-dark">Jugar</span>
+</a>
+</li>
+</ul>
+</nav>
+
+</body></html>

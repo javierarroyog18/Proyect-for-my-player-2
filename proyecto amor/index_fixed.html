@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>Nuestra Romántica Historia</title>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Noto+Sans:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF94C2", "primary-dark": "#FF70AB", "secondary": "#A2D2FF", "accent": "#FFC8DD",
+                        "background-light": "#FFF0F5", "card-bg": "#FFFFFF", "border-color": "#FFB7B2", "text-main": "#5D576B",
+                        "game-primary": "#ff8fab", "game-cabinet": "#ffc8dd", "game-bezel": "#480ca8", "game-text": "#590d22",
+                        "gal-primary": "#ffb7d2", "gal-surface-border": "#fbcfe8", "gal-text": "#831843",
+                        "det-primary": "#F472B6", "det-primary-dark": "#DB2777", "det-dialogue-bg": "#EEF2FF", "det-dialogue-border": "#A5B4FC",
+                        "map-primary": "#ff85a2", "map-soft": "#eebbc3", "map-text": "#5c3d46",
+                        "success": "#A7E8BD", "warning": "#FFE5A0", "danger": "#FFADAD",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "pixel": ['"Press Start 2P"', "cursive"],
+                        "vt": ['"VT323"', "monospace"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'pixel': '4px 4px 0px 0px #FFB7B2',
+                        'pixel-sm': '2px 2px 0px 0px #FFB7B2',
+                        'retro': '4px 4px 0px 0px rgba(89, 13, 34, 0.15)',
+                        'glow': '0 0 15px rgba(255, 133, 162, 0.4)',
+                    }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body {
+            background: #FFF0F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100dvh;
+        }
+
+        .pixelated {
+            image-rendering: pixelated;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.05));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .animate-blink {
+            animation: blink 1.5s step-end infinite;
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        .view-fade {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-text-main antialiased overflow-hidden">
+
+    <div id="app"
+        class="relative flex h-full min-h-[100dvh] w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light border-x border-border-color">
+        <div class="absolute inset-0 z-50 scanlines pointer-events-none opacity-50"></div>
+        <div id="router-view" class="flex-1 flex flex-col relative z-20 overflow-y-auto overflow-x-hidden no-scrollbar">
+        </div>
+        <div id="toast-container"
+            class="absolute top-4 left-0 right-0 z-[60] flex flex-col items-center pointer-events-none gap-2 px-4">
+        </div>
+        <div id="modal-container" class="hidden relative z-[60]"></div>
+    </div>
+
+    <script>
+        const MOCK_USER = { uid: "user_1", name: "Javier", email: "javier.arroyo", lovePoints: 850, xp: 4500, level: 12, avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuCnLR7aLerA5yQmfAQMvKTm0Ahx2Atfq-cSNjhF9fFvoVOftw7u-eGLC2n9HI_K-cgyHxNEuiTVAjErNF8ODHk3KUcIMgx74Y7dpOg8J8XMiR09VTzohv-vT8bf-i1cpzfh6NmKawlj2g8FY-VCNxs3DDqZp1NUHMgfjhqzNrFPClNHFOZ6NQ0pJpRN5sURXWSQbYdHExdX6uG3XtMoU3gMjrBSfElekMLTipfUPgGhrcB_GiGQegE-Pbepm52Kz5GF13GuhHtMoT9R" };
+
+        const ADVENTURES_DB = [
+            { id: 1, type: 'date', title: 'The Beginning', date: 'Jan 01', emoji: 'diversity_1', desc: 'Met at the coffee shop. You were wearing that blue scarf.', color: 'border-map-primary' },
+            { id: 2, type: 'date', title: 'First Date', date: 'Feb 14', emoji: 'local_cafe', desc: 'Two cups of coffee...', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAnkJfBwwDa_D3QIrjh5I-wEszy4o5p42O12Ay7paSsJhgul1SfyXQASlU2AQANY4MdlnM3YvG6LsGlS45iN8q2BkJW4y97lRZLbacEw3-n4oEFiywy6eNIIje_HqsaXzuImkmnSCeWAbO3FHl7tmk7AW7QlAqPGSfdhQkK6wBun_iN95zMWZ2ZiE2KbvIUH35L4Qme4q9zvHT4m3o4sHV4fRFRImOUxXOyqRwnSz9bdKk2dGm2zP0tN_3Waf67Z47BpQ5xdryNavX5', color: 'border-yellow-400' },
+            { id: 3, type: 'trip', title: 'Beach Getaway', date: 'Mar 20', emoji: 'flight_takeoff', desc: 'Current Quest', active: true, color: 'border-map-primary' }
+        ];
+
+        const VIEWS = {
+            'login': {
+                render: (app) => `
+                    <div class="w-full h-full flex flex-col items-center justify-center p-6 bg-background-light min-h-[100dvh] view-fade">
+                        <div class="w-full max-w-sm bg-white border-4 border-border-color rounded-lg p-6 shadow-[8px_8px_0_0_rgba(255,183,178,0.5)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-4 bg-primary/20 border-b-2 border-border-color flex items-center px-2 gap-1">
+                                <div class="w-2 h-2 rounded-full bg-red-400 border border-white"></div>
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 border border-white"></div>
+                                <div class="w-2 h-2 rounded-full bg-green-400 border border-white"></div>
+                            </div>
+                            <div class="mt-4 text-center mb-8">
+                                <h1 class="font-pixel text-primary-dark text-xl leading-8 mb-2 drop-shadow-sm">PLAYER<br>SELECT</h1>
+                                <div class="flex justify-center gap-4 my-4">
+                                    <img src="https://api.dicebear.com/9.x/pixel-art/svg?seed=Karla" class="w-16 h-16 rounded border-2 border-border-color bg-background-light" title="Karla">
+                                    <img src="https://api.dicebear.com/9.x/pixel-art/svg?seed=Javier" class="w-16 h-16 rounded border-2 border-border-color bg-background-light" title="Javier">
+                                </div>
+                            </div>
+                            <form id="login-form" class="flex flex-col gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <label class="font-pixel text-[10px] text-text-main uppercase">Usuario</label>
+                                    <input type="text" id="username" class="font-display w-full bg-background-light border-2 border-border-color rounded px-3 py-2 focus:outline-none focus:border-primary transition-colors" placeholder="user.name">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label class="font-pixel text-[10px] text-text-main uppercase">Contraseña</label>
+                                    <input type="password" id="password" class="font-display w-full bg-background-light border-2 border-border-color rounded px-3 py-2 focus:outline-none focus:border-primary transition-colors" placeholder="••••••••">
+                                </div>
+                                <button type="submit" class="mt-4 bg-primary hover:bg-primary-dark text-white font-pixel text-xs py-4 rounded border-b-4 border-r-4 border-primary-dark/50 active:border-0 active:translate-y-1 transition-all uppercase tracking-widest shadow-lg">Iniciar Aventura</button>
+                                <p id="error-msg" class="text-center text-red-500 text-xs font-bold h-4"></p>
+                            </form>
+                        </div>
+                    </div>`,
+                afterRender: (app) => {
+                    document.getElementById('login-form').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const u = document.getElementById('username').value;
+                        const p = document.getElementById('password').value;
+                        if ((u === 'karla.tirado' && p === 'Cachito.01') || (u === 'javier.arroyo' && p === 'Banca.25')) {
+                            app.user = { ...MOCK_USER, name: u.includes('karla') ? 'Karla' : 'Javier' };
+                            localStorage.setItem('user', JSON.stringify(app.user));
+                            app.navigate('home');
+                        } else {
+                            document.getElementById('error-msg').innerText = "¡Credenciales incorrectas!";
+                        }
+                    });
+                }
+            },
+
+            'home': {
+                render: (app) => `
+                    <div class="w-full flex-1 flex flex-col view-fade">
+                        <header class="relative z-20 flex items-center justify-between p-4 pb-2 pt-6">
+                            <button onclick="app.navigate('maintenance')" class="text-text-main hover:text-primary-dark transition-colors flex size-10 items-center justify-center rounded border border-border-color bg-white/40 backdrop-blur-sm shadow-sm active:scale-95"><span class="material-symbols-outlined">settings</span></button>
+                            <div class="flex flex-col items-center">
+                                <h2 class="text-primary-dark text-[10px] font-pixel uppercase mb-1">Level: ${app.user.level}</h2>
+                                <div class="flex gap-1">${Array(3).fill('<span class="material-symbols-outlined text-primary" style="font-size: 14px;">favorite</span>').join('')}</div>
+                            </div>
+                            <button onclick="app.logout()" class="text-text-main hover:text-red-500 transition-colors flex size-10 items-center justify-center rounded border border-border-color bg-white/40 backdrop-blur-sm shadow-sm active:scale-95"><span class="material-symbols-outlined">logout</span></button>
+                        </header>
+                        <main class="flex-1 flex flex-col items-center justify-start relative z-20 px-4 pt-4 pb-8 gap-6">
+                            <div class="w-full relative group cursor-pointer hover:scale-[1.01] transition-transform duration-500">
+                                <div class="absolute -inset-1 bg-gradient-to-b from-accent to-secondary/50 rounded-lg blur-sm"></div>
+                                <div class="relative w-full aspect-square bg-white rounded-lg border-4 border-white overflow-hidden shadow-[0_4px_20px_rgba(255,148,194,0.3)]">
+                                    <div class="w-full h-full bg-center bg-cover pixelated" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGqC_W2KP7B1r2wZ4y8zvlWb-xT2YjRzhQOr3-vcjSswltPS1K1bhkXxddIc_HHTCW799tV15Isd6svJ2xSPGEIBIwlVmUJzaSxvzhMzeVMZ42Rl41edOpUtcAHAhyK9H-ePslwU2x3_m1W92LoHPRk6K-XfeaqVywEr2cWdjd6vY8Bk6yAKDtMJnOYfKoDayJfckTyNJVVxW8url2kitM6djjX3B9SveRIyi_VGN3VGz9CX2G5vljtbjLVt7oVY-NqwnxQj05j7m-"); filter: contrast(1.1) brightness(1.1) saturate(1.1);'></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 text-center">
+                                        <h1 class="text-primary-dark text-3xl md:text-4xl font-black leading-tight tracking-tight" style="text-shadow: 2px 2px 0px #FFF;">NUESTRA<br/>ROMÁNTICA<br/>HISTORIA</h1>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="py-2"><p class="text-text-main/80 text-xs font-pixel animate-blink bg-white/30 px-4 py-2 rounded-full">- PRESS START -</p></div>
+                            <div class="w-full flex flex-col gap-3">
+                                <button onclick="app.navigate('map')" class="group relative w-full h-16 bg-white border-2 border-border-color rounded flex items-center px-4 shadow-sm active:scale-95 hover:shadow-md transition-all">
+                                    <div class="size-10 rounded-lg bg-secondary/20 flex items-center justify-center mr-4 text-secondary"><span class="material-symbols-outlined">map</span></div>
+                                    <span class="flex-1 text-left font-bold font-pixel text-sm tracking-wider">MAPS</span>
+                                    <span class="material-symbols-outlined text-border-color">chevron_right</span>
+                                </button>
+                                <button onclick="app.navigate('minigames')" class="group relative w-full h-16 bg-white border-2 border-border-color rounded flex items-center px-4 shadow-sm active:scale-95 hover:shadow-md transition-all">
+                                    <div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center mr-4 text-primary"><span class="material-symbols-outlined">sports_esports</span></div>
+                                    <span class="flex-1 text-left font-bold font-pixel text-sm tracking-wider">MINIGAMES</span>
+                                    <span class="material-symbols-outlined text-border-color">chevron_right</span>
+                                </button>
+                                <button onclick="app.navigate('gallery')" class="group relative w-full h-16 bg-white border-2 border-border-color rounded flex items-center px-4 shadow-sm active:scale-95 hover:shadow-md transition-all">
+                                    <div class="size-10 rounded-lg bg-accent/20 flex items-center justify-center mr-4 text-primary-dark"><span class="material-symbols-outlined">photo_library</span></div>
+                                    <span class="flex-1 text-left font-bold font-pixel text-sm tracking-wider">GALLERY</span>
+                                    <span class="material-symbols-outlined text-border-color">chevron_right</span>
+                                </button>
+                            </div>
+                        </main>
+                    </div>`
+            },
+
+            'map': {
+                render: (app) => {
+                    // Auto-calculate stats based on adventures count
+                    app.user.level = app.adventures.length;
+                    app.user.xp = app.user.level * 100;
+                    app.user.lovePoints = app.user.level * 50;
+                    app.saveData();
+
+                    return `
+                    <div class="flex flex-col min-h-screen bg-[#fff0f3] view-fade">
+                        <header class="sticky top-0 z-40 bg-[#fff0f3]/95 backdrop-blur-sm border-b-4 border-[#eebbc3]">
+                            <div class="flex items-center justify-between p-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center justify-center size-10 bg-white rounded shadow-[4px_4px_0px_0px_rgba(238,187,195,1)] text-[#ff85a2] border border-[#eebbc3]"><span class="material-symbols-outlined">sports_esports</span></div>
+                                    <div><h1 class="text-[#5c3d46]/70 text-sm font-bold tracking-wider uppercase">World 1</h1><h2 class="text-[#5c3d46] text-lg font-extrabold leading-none tracking-tight">Our Journey</h2></div>
+                                </div>
+                                <button onclick="app.navigate('home')" class="flex items-center justify-center size-10 bg-transparent text-[#5c3d46]/60 hover:text-[#ff85a2] active:scale-95 transition-transform"><span class="material-symbols-outlined">arrow_back</span></button>
+                            </div>
+                            <div class="h-1 w-full bg-white"><div class="h-full bg-gradient-to-r from-[#ff85a2] to-blue-300 shadow-[0_0_15px_rgba(255,133,162,0.4)]" style="width: ${Math.min((app.user.xp / (app.user.level * 100)) * 100, 100)}%"></div></div>
+                        </header>
+                        <section class="p-4 grid grid-cols-3 gap-3">
+                            <div class="bg-white border-2 border-[#eebbc3] rounded p-3 flex flex-col items-center justify-center relative shadow-[4px_4px_0px_0px_rgba(238,187,195,1)] group overflow-hidden">
+                                <div class="absolute top-0 right-0 p-1 opacity-10 group-hover:opacity-20 transition-opacity"><span class="material-symbols-outlined text-4xl text-[#ff85a2]">favorite</span></div>
+                                <span class="text-[#ff85a2] text-xs font-bold uppercase tracking-widest mb-1">Level</span>
+                                <span class="text-[#5c3d46] text-3xl font-black">${app.user.level}</span>
+                                <span class="text-[#5c3d46]/50 text-[10px] uppercase mt-1">Events</span>
+                            </div>
+                            <div class="bg-white border-2 border-[#eebbc3] rounded p-3 flex flex-col items-center justify-center relative shadow-[4px_4px_0px_0px_rgba(238,187,195,1)] group overflow-hidden">
+                                <div class="absolute top-0 right-0 p-1 opacity-10 group-hover:opacity-20 transition-opacity"><span class="material-symbols-outlined text-4xl text-yellow-400">hotel_class</span></div>
+                                <span class="text-yellow-400 text-xs font-bold uppercase tracking-widest mb-1">XP</span>
+                                <span class="text-[#5c3d46] text-3xl font-black">${app.user.xp}</span>
+                                <span class="text-[#5c3d46]/50 text-[10px] uppercase mt-1">Points</span>
+                            </div>
+                            <div class="bg-white border-2 border-[#eebbc3] rounded p-3 flex flex-col items-center justify-center relative shadow-[4px_4px_0px_0px_rgba(238,187,195,1)] group overflow-hidden">
+                                <div class="absolute top-0 right-0 p-1 opacity-10 group-hover:opacity-20 transition-opacity"><span class="material-symbols-outlined text-4xl text-red-400">favorite</span></div>
+                                <span class="text-red-400 text-xs font-bold uppercase tracking-widest mb-1">Love</span>
+                                <span class="text-[#5c3d46] text-3xl font-black">${app.user.lovePoints}</span>
+                                <span class="text-[#5c3d46]/50 text-[10px] uppercase mt-1">Hearts</span>
+                            </div>
+                        </section>
+                        <main class="px-4 py-2 relative overflow-y-auto" style="background-size: 20px 20px; background-image: radial-gradient(circle, #ff85a2 1px, transparent 1px); max-height: calc(100vh - 280px);">
+                            <div class="relative grid grid-cols-[48px_1fr] gap-x-4 pb-8">
+                                <!-- Add New Adventure Button - FIRST -->
+                                <div class="flex flex-col items-center relative group">
+                                    <label class="z-10 flex items-center justify-center size-16 bg-white border-4 border-[#ff85a2] border-dashed rounded-full shadow-[0_0_15px_rgba(255,133,162,0.4)] cursor-pointer hover:scale-110 hover:rotate-90 transition-all duration-300 relative" for="new-quest-toggle">
+                                        <div class="absolute inset-0 bg-[#ff85a2]/20 rounded-full animate-ping opacity-50"></div>
+                                        <span class="material-symbols-outlined text-[#ff85a2] text-3xl">add</span>
+                                    </label>
+                                    <div class="w-1 bg-[#eebbc3] h-full grow rounded-full opacity-70"></div>
+                                </div>
+                                <div class="flex flex-col pt-4 pl-2 pb-8">
+                                    <label class="cursor-pointer group" for="new-quest-toggle">
+                                        <div class="inline-block bg-white border border-[#ff85a2] border-dashed px-3 py-2 rounded-lg shadow-[2px_2px_0px_0px_rgba(238,187,195,1)] relative group-hover:bg-[#ff85a2]/10 transition-colors">
+                                            <div class="absolute top-3.5 -left-1.5 w-3 h-3 bg-white border-l border-b border-[#ff85a2] border-dashed transform rotate-45"></div>
+                                            <p class="text-[#5c3d46] font-bold text-sm uppercase tracking-wider flex items-center gap-1">New Adventure <span class="material-symbols-outlined text-sm animate-pulse text-[#ff85a2]">keyboard_arrow_left</span></p>
+                                            <p class="text-[#5c3d46]/40 text-[10px] font-mono mt-0.5">Click portal to start</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <!-- Adventures in REVERSE order (newest first) -->
+                                ${[...app.adventures].reverse().map((adv, idx) => `
+                                    <div class="flex flex-col items-center relative group">
+                                        <div class="w-1 bg-[#eebbc3] h-4 rounded-full opacity-70"></div>
+                                        <div class="z-10 flex items-center justify-center size-12 bg-white border-2 border-[#ff85a2] rounded-xl shadow-[0_0_15px_rgba(255,133,162,0.4)] transition-transform group-hover:scale-110 cursor-pointer" onclick="app.viewAdventure(${adv.id})"><span class="material-symbols-outlined text-[#ff85a2]">${adv.emoji || 'favorite'}</span></div>
+                                        <div class="w-1 bg-[#eebbc3] h-full grow rounded-full opacity-70"></div>
+                                    </div>
+                                    <div class="flex flex-col pb-8 pt-2">
+                                        <div class="bg-white border border-[#eebbc3] p-3 rounded-lg shadow-[2px_2px_0px_0px_rgba(238,187,195,1)] relative ml-2 hover:bg-[#ffe4e6]/20 transition-colors cursor-pointer" onclick="app.viewAdventure(${adv.id})">
+                                            <div class="absolute top-4 -left-1.5 w-3 h-3 bg-white border-l border-b border-[#eebbc3] transform rotate-45"></div>
+                                            <div class="flex justify-between items-start mb-1">
+                                                <h3 class="text-[#5c3d46] font-bold leading-tight">${adv.title}</h3>
+                                                <div class="flex gap-1 items-center">
+                                                    <span class="text-[#ff85a2] text-xs font-bold bg-[#ff85a2]/10 px-2 py-0.5 rounded">${adv.date}</span>
+                                                    <button onclick="event.stopPropagation(); app.deleteAdventure(${adv.id})" class="text-red-400 hover:text-red-600 hover:bg-red-50 p-1 rounded transition-colors" title="Eliminar aventura">
+                                                        <span class="material-symbols-outlined text-sm">delete</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            ${adv.images && adv.images.length > 0 ? `<div class="mt-2 w-full h-24 rounded overflow-hidden bg-gray-100 border border-[#5c3d46]/10 relative"><img src="${adv.images[0]}" class="w-full h-full object-cover opacity-90"></div>` : ''}
+                                            <p class="text-[#5c3d46]/60 text-sm leading-snug line-clamp-2">${adv.desc || ''}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                                
+                                <!-- Start of Game - LAST -->
+                                <div class="flex flex-col items-center pt-2"><div class="size-3 bg-[#ff85a2] rounded-full shadow-[0_0_15px_rgba(255,133,162,0.4)] mb-1"></div></div>
+                                <div class="pb-8 pt-0"><p class="text-[#5c3d46]/40 text-xs font-bold uppercase tracking-widest">Start of Game</p></div>
+                            </div>
+                        </main>
+                        
+                        <!-- Add Adventure Modal -->
+                        <input class="peer hidden" id="new-quest-toggle" type="checkbox"/>
+                        <div class="fixed inset-0 z-[70] bg-[#5c3d46]/20 backdrop-blur-sm hidden peer-checked:flex items-center justify-center p-4 transition-all duration-300">
+                            <label class="absolute inset-0 cursor-pointer" for="new-quest-toggle"></label>
+                            <div class="relative w-full max-w-sm bg-[#fff0f3] border-4 border-[#eebbc3] shadow-[0_0_15px_rgba(255,133,162,0.4)] rounded-lg overflow-hidden flex flex-col max-h-[90vh] animate-modal">
+                                <div class="bg-[#ffc2d1] p-3 border-b-4 border-[#eebbc3] flex justify-between items-center shadow-lg relative z-20">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[#ff85a2] text-sm animate-pulse">auto_awesome</span>
+                                        <h2 class="text-[#5c3d46] font-pixel text-[10px] tracking-widest">CREATE_MEMORY.EXE</h2>
+                                    </div>
+                                    <label class="text-[#5c3d46]/60 hover:text-[#ff85a2] cursor-pointer active:scale-90 transition-transform bg-white/40 p-1 rounded" for="new-quest-toggle">
+                                        <span class="material-symbols-outlined text-sm font-bold">close</span>
+                                    </label>
+                                </div>
+                                <div class="p-5 overflow-y-auto space-y-5 relative">
+                                    <div class="absolute inset-0 bg-white/90 pointer-events-none"></div>
+                                    <div class="relative z-10">
+                                        <label class="text-[#ff85a2] text-[10px] font-bold uppercase mb-2 block tracking-wider border-b border-[#eebbc3] pb-1 w-max">Quest Type</label>
+                                        <div class="grid grid-cols-4 gap-2">
+                                            ${['favorite|Date', 'flight|Trip', 'cake|B-Day', 'star|Epic'].map((type, i) => {
+                        const [icon, label] = type.split('|');
+                        return `<label class="cursor-pointer group">
+                                                    <input ${i === 0 ? 'checked' : ''} class="peer sr-only" name="q-type" type="radio" value="${label}"/>
+                                                    <div class="aspect-square bg-white border-2 border-[#eebbc3] rounded flex flex-col items-center justify-center gap-1 peer-checked:border-[#ff85a2] peer-checked:bg-[#ff85a2]/20 hover:border-[#ff85a2]/50 transition-all">
+                                                        <span class="material-symbols-outlined text-[#5c3d46]/70 peer-checked:text-[#ff85a2]">${icon}</span>
+                                                        <span class="text-[8px] text-[#5c3d46]/70 uppercase font-bold">${label}</span>
+                                                    </div>
+                                                </label>`;
+                    }).join('')}
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4 relative z-10">
+                                        <div class="relative group">
+                                            <span class="absolute -top-2 left-2 bg-[#fff0f3] px-1 text-[9px] text-[#ff85a2] font-bold uppercase tracking-wider z-10">Adventure Name</span>
+                                            <input id="adv-name" class="w-full bg-white border-2 border-[#eebbc3] text-[#5c3d46] p-3 rounded-lg focus:border-[#ff85a2] focus:ring-0 outline-none font-bold placeholder-[#5c3d46]/30 transition-colors" placeholder="E.g. The Hidden Cafe" type="text"/>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div class="relative group">
+                                                <span class="absolute -top-2 left-2 bg-[#fff0f3] px-1 text-[9px] text-[#ff85a2] font-bold uppercase tracking-wider z-10">Fecha</span>
+                                                <input id="adv-date" class="w-full bg-white border-2 border-[#eebbc3] text-[#5c3d46] p-3 rounded-lg focus:border-[#ff85a2] focus:ring-0 outline-none text-sm placeholder-[#5c3d46]/30" placeholder="DD/MM/AAAA" type="date"/>
+                                            </div>
+                                            <div class="relative group">
+                                                <span class="absolute -top-2 left-2 bg-[#fff0f3] px-1 text-[9px] text-[#ff85a2] font-bold uppercase tracking-wider z-10">Duración</span>
+                                                <input id="adv-duration" class="w-full bg-white border-2 border-[#eebbc3] text-[#5c3d46] p-3 rounded-lg focus:border-[#ff85a2] focus:ring-0 outline-none text-sm placeholder-[#5c3d46]/30" placeholder="2h 30m" type="text"/>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div class="relative group">
+                                                <span class="absolute -top-2 left-2 bg-[#fff0f3] px-1 text-[9px] text-[#ff85a2] font-bold uppercase tracking-wider z-10">Location / Zone</span>
+                                                <input id="adv-location" class="w-full bg-white border-2 border-[#eebbc3] text-[#5c3d46] p-3 rounded-lg focus:border-[#ff85a2] focus:ring-0 outline-none text-sm placeholder-[#5c3d46]/30" placeholder="Downtown" type="text"/>
+                                            </div>
+                                        </div>
+                                        <div class="relative group">
+                                            <span class="absolute -top-2 left-2 bg-[#fff0f3] px-1 text-[9px] text-[#ff85a2] font-bold uppercase tracking-wider z-10">Description</span>
+                                            <textarea id="adv-desc" class="w-full bg-white border-2 border-[#eebbc3] text-[#5c3d46] p-3 rounded-lg focus:border-[#ff85a2] focus:ring-0 outline-none text-xs leading-relaxed placeholder-[#5c3d46]/30 resize-none" placeholder="Briefly describe this epic moment..." rows="2"></textarea>
+                                        </div>
+                                        
+                                        <!-- Image Upload Section -->
+                                        <div class="relative">
+                                            <label class="text-[#ff85a2] text-[10px] font-bold uppercase mb-2 block tracking-wider">Subir Imágenes</label>
+                                            <input type="file" id="adv-images" accept="image/*" multiple class="hidden">
+                                            <label for="adv-images" class="cursor-pointer block border-2 border-dashed border-[#eebbc3] bg-white hover:bg-[#fff0f3] transition-colors rounded-lg p-6 flex flex-col items-center justify-center gap-2">
+                                                <span class="material-symbols-outlined text-[#ff85a2] text-4xl">add_a_photo</span>
+                                                <span class="text-[10px] text-[#be185d] font-bold uppercase">Click para subir imágenes</span>
+                                                <span class="text-[9px] text-[#be185d]/60">Hasta 20 imágenes</span>
+                                            </label>
+                                            <div id="image-preview" class="mt-2 grid grid-cols-3 gap-2 hidden"></div>
+                                        </div>
+                                    </div>
+                                    <button id="save-adventure" class="w-full bg-[#ff85a2] hover:bg-[#ff5c8a] text-white font-bold py-3 px-4 rounded shadow-[4px_4px_0px_0px_rgba(238,187,195,1)] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(238,187,195,1)] active:translate-y-[4px] active:shadow-none transition-all border border-white/20 uppercase tracking-widest text-sm flex items-center justify-center gap-2 group relative z-10">
+                                        <span class="material-symbols-outlined group-hover:animate-bounce">save</span>
+                                        Save Game
+                                    </button>
+                                </div>
+                                <div class="bg-[#ffe6ea] p-1.5 border-t-2 border-[#eebbc3] flex justify-between items-center text-[8px] font-mono text-[#5c3d46]/40 uppercase">
+                                    <span>RAM: 64KB OK</span>
+                                    <span>INSERT COIN TO SAVE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                },
+                afterRender: (app) => {
+                    const saveBtn = document.getElementById('save-adventure');
+                    const checkbox = document.getElementById('new-quest-toggle');
+                    const imageInput = document.getElementById('adv-images');
+                    const imagePreview = document.getElementById('image-preview');
+                    let selectedImages = [];
+
+                    if (imageInput) {
+                        imageInput.addEventListener('change', (e) => {
+                            const files = Array.from(e.target.files).slice(0, 20);
+                            selectedImages = [];
+                            imagePreview.innerHTML = '';
+
+                            if (files.length > 0) {
+                                imagePreview.classList.remove('hidden');
+                            }
+
+                            files.forEach((file) => {
+                                const reader = new FileReader();
+                                reader.onload = (event) => {
+                                    selectedImages.push(event.target.result);
+                                    const imgDiv = document.createElement('div');
+                                    imgDiv.className = 'relative aspect-square bg-white border-2 border-[#eebbc3] rounded overflow-hidden';
+                                    imgDiv.innerHTML = `
+                                        <img src="${event.target.result}" class="w-full h-full object-cover">
+                                        <button type="button" onclick="this.parentElement.remove()" class="absolute top-1 right-1 bg-red-400 text-white rounded-full p-1 hover:bg-red-600">
+                                            <span class="material-symbols-outlined text-xs">close</span>
+                                        </button>
+                                    `;
+                                    imagePreview.appendChild(imgDiv);
+                                };
+                                reader.readAsDataURL(file);
+                            });
+                        });
+                    }
+
+                    saveBtn.addEventListener('click', () => {
+                        const name = document.getElementById('adv-name').value;
+                        const date = document.getElementById('adv-date').value;
+                        const duration = document.getElementById('adv-duration').value;
+                        const location = document.getElementById('adv-location').value;
+                        const desc = document.getElementById('adv-desc').value;
+                        const type = document.querySelector('input[name="q-type"]:checked').value;
+
+                        if (!name || !date) return app.showToast('¡Completa nombre y fecha!', 'error');
+
+                        const newAdv = {
+                            id: Date.now(),
+                            title: name,
+                            date: date,
+                            duration: duration || '',
+                            location: location,
+                            desc: desc,
+                            type: type,
+                            emoji: type === 'Date' ? 'favorite' : type === 'Trip' ? 'flight' : type === 'B-Day' ? 'cake' : 'star',
+                            images: selectedImages,
+                            comments: []
+                        };
+
+                        app.adventures.push(newAdv);
+                        app.saveData();
+
+                        checkbox.checked = false;
+                        app.showToast('¡Aventura guardada!');
+                        app.navigate('map');
+                    });
+                }
+            },
+
+            'minigames': {
+                render: (app) => `
+                <div class="flex h-full min-h-screen w-full flex-col overflow-x-hidden bg-[#fff0f5] view-fade">
+                    <header class="flex items-center justify-between p-4 pb-2 bg-[#fff0f5] sticky top-0 z-10">
+                        <button onclick="app.navigate('home')" class="text-[#590d22] flex size-10 items-center justify-center hover:bg-[#ffe5ec] rounded transition-colors"><span class="material-symbols-outlined text-[28px]">arrow_back</span></button>
+                        <h1 class="text-[#590d22] text-lg font-bold tracking-tight uppercase flex-1 text-center pr-10">Arcade del Amor</h1>
+                    </header>
+                    <section class="flex justify-center px-4 py-2">
+                        <div class="flex flex-col items-center gap-1 w-full max-w-[200px] rounded border border-[#ffc2d1] bg-white p-2 shadow-sm">
+                            <div class="flex items-center gap-2"><span class="text-2xl animate-pulse text-red-400">❤️</span><span id="game-points" class="text-[#fb6f92] font-bold text-2xl tracking-wide">${app.user.lovePoints}</span></div>
+                            <span class="text-xs font-medium text-[#9d4edd] uppercase tracking-widest">Puntos de Amor</span>
+                        </div>
+                    </section>
+                    <main class="flex-1 flex flex-col items-center justify-center p-4 w-full">
+                        <div class="w-full relative bg-[#ffc8dd] p-4 rounded-xl border-4 border-[#ff8fab] shadow-[4px_4px_0px_0px_rgba(89,13,34,0.15)]">
+                            <div class="flex justify-between px-6 mb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-300 shadow-[0_0_8px_#fca5a5] animate-pulse"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-200 shadow-[0_0_8px_#fef08a] animate-pulse" style="animation-delay: 75ms"></div>
+                                <div class="w-3 h-3 rounded-full bg-blue-300 shadow-[0_0_8px_#93c5fd] animate-pulse" style="animation-delay: 150ms"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-300 shadow-[0_0_8px_#86efac] animate-pulse" style="animation-delay: 300ms"></div>
+                            </div>
+                            <div class="bg-[#480ca8] p-3 rounded-lg shadow-inner border-2 border-[#3a0ca3]">
+                                <div class="bg-white rounded border-4 border-[#ffc2d1] h-48 flex overflow-hidden relative shadow-[inset_0_0_20px_rgba(0,0,0,0.1)]">
+                                    <div class="absolute top-1/2 left-0 w-full h-1 bg-[#ff8fab]/40 z-10 -translate-y-1/2 shadow-[0_0_10px_#ff8fab]"></div>
+                                    <div class="flex-1 flex flex-col items-center justify-around border-r border-[#ffc2d1] bg-white relative">
+                                        <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-transparent to-white/80 pointer-events-none z-10"></div>
+                                        <span class="material-symbols-outlined text-4xl text-gray-200 blur-[1px]">favorite</span>
+                                        <span class="material-symbols-outlined text-5xl text-[#ff8fab] drop-shadow-md" id="reel1">favorite</span>
+                                        <span class="material-symbols-outlined text-4xl text-gray-200 blur-[1px]">local_florist</span>
+                                    </div>
+                                    <div class="flex-1 flex flex-col items-center justify-around border-r border-[#ffc2d1] bg-white relative">
+                                        <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-transparent to-white/80 pointer-events-none z-10"></div>
+                                        <span class="material-symbols-outlined text-4xl text-gray-200 blur-[1px]">diamond</span>
+                                        <span class="material-symbols-outlined text-5xl text-[#ff8fab] drop-shadow-md" id="reel2">favorite</span>
+                                        <span class="material-symbols-outlined text-4xl text-gray-200 blur-[1px]">cake</span>
+                                    </div>
+                                    <div class="flex-1 flex flex-col items-center justify-around bg-white relative">
+                                        <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-transparent to-white/80 pointer-events-none z-10"></div>
+                                        <span class="material-symbols-outlined text-4xl text-gray-200 blur-[1px]">star</span>
+                                        <span class="material-symbols-outlined text-5xl text-[#8ecae6] drop-shadow-md" id="reel3">question_mark</span>
+                                        <span class="material-symbols-outlined text-4xl text-gray-200 blur-[1px]">local_bar</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <h2 class="text-white font-extrabold tracking-widest text-lg drop-shadow-md uppercase" style="text-shadow: 2px 2px 0px #d946ef;">Love Slots 3000</h2>
+                                <div class="flex items-center justify-center gap-2 mt-2"><span class="bg-[#d946ef] text-white text-[10px] px-2 py-0.5 rounded-full border border-white/30 shadow-sm font-bold tracking-wide">50% CHANCE</span></div>
+                                <p class="text-white/80 text-[11px] mt-1 font-medium">¡25 puntos por giro!</p>
+                            </div>
+                            <div class="absolute -right-3 top-1/3 w-6 h-16 bg-[#480ca8] rounded-r-lg border-y border-r border-[#3a0ca3] flex items-center justify-center"><div class="w-1 h-8 bg-black/40 rounded-full"></div></div>
+                        </div>
+                    </main>
+                    <footer class="p-4 pb-8 flex flex-col gap-4 bg-[#fff0f5] border-t border-[#ffc2d1] shadow-[0_-5px_15px_rgba(255,194,209,0.3)] z-10">
+                        <button id="btn-spin" class="group relative w-full h-16 cursor-pointer overflow-hidden rounded bg-[#ff8fab] shadow-[4px_4px_0px_0px_rgba(89,13,34,0.15)] active:translate-y-1 active:shadow-none transition-all duration-100">
+                            <div class="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                            <div class="flex items-center justify-center gap-3 h-full"><span class="material-symbols-outlined text-3xl animate-bounce text-white drop-shadow-sm">joystick</span><span class="text-xl text-white font-black tracking-wider uppercase drop-shadow-md">GIRAR PALANCA</span></div>
+                        </button>
+                    </footer>
+                </div>`,
+                afterRender: (app) => {
+                    document.getElementById('btn-spin').addEventListener('click', () => {
+                        if (app.user.lovePoints < 25) return app.showToast("¡Necesitas 25 Puntos!", "error");
+                        app.user.lovePoints -= 25;
+                        document.getElementById('game-points').innerText = app.user.lovePoints;
+
+                        const icons = ['favorite', 'local_cafe', 'flight', 'restaurant', 'movie', 'diamond'];
+                        const r1 = document.getElementById('reel1');
+                        const r2 = document.getElementById('reel2');
+                        const r3 = document.getElementById('reel3');
+
+                        let spins = 0;
+                        const interval = setInterval(() => {
+                            r1.innerText = icons[Math.floor(Math.random() * icons.length)];
+                            r2.innerText = icons[Math.floor(Math.random() * icons.length)];
+                            r3.innerText = icons[Math.floor(Math.random() * icons.length)];
+                            spins++;
+                            if (spins > 10) {
+                                clearInterval(interval);
+                                const win = Math.random() > 0.5;
+                                if (win) {
+                                    r1.innerText = r2.innerText = r3.innerText = 'favorite';
+                                    r1.classList.add('text-[#ff8fab]');
+                                    r2.classList.add('text-[#ff8fab]');
+                                    r3.classList.add('text-[#ff8fab]');
+                                    app.showToast("¡GANASTE! Cena Romántica");
+                                } else {
+                                    app.showToast("¡Sigue intentando!");
+                                }
+                            }
+                        }, 100);
+                    });
+                }
+            },
+
+            'gallery': {
+                render: (app) => {
+                    // Collect all images from all adventures
+                    const allImages = [];
+                    app.adventures.forEach(adv => {
+                        if (adv.images && adv.images.length > 0) {
+                            adv.images.forEach(img => {
+                                allImages.push({
+                                    src: img,
+                                    title: adv.title,
+                                    date: adv.date,
+                                    adventureId: adv.id
+                                });
+                            });
+                        }
+                    });
+
+                    return `
+                <div class="bg-[#fff5f9] font-display text-[#831843] overflow-x-hidden min-h-screen pb-24 view-fade">
+                    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b-4 border-[#fbcfe8]">
+                        <div class="flex items-center justify-between px-4 py-3">
+                            <button onclick="app.navigate('home')" class="group flex items-center justify-center size-10 bg-white rounded shadow-[2px_2px_0px_0px_#fbcfe8] active:translate-y-0.5 active:shadow-none transition-all border-2 border-[#fbcfe8]"><span class="material-symbols-outlined text-[#be185d]">arrow_back</span></button>
+                            <div class="text-center"><h1 class="text-xs font-extrabold tracking-widest uppercase text-[#831843]" style="text-shadow: 1px 1px 0px #fce7f3;">Galería Pixel Art</h1><p class="text-[10px] font-bold text-[#be185d]/80">Mundo 1-4</p></div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-[#ff9ebb]">favorite</span></div>
+                        </div>
+                    </header>
+                    <main class="flex flex-col w-full max-w-md mx-auto relative">
+                        <div class="px-4 pt-6 pb-2">
+                            <h2 class="text-3xl font-extrabold leading-tight text-[#831843] mb-1">Recuerdos <br/><span class="text-[#ff9ebb] drop-shadow-sm">Desbloqueados</span></h2>
+                            <p class="text-[#be185d] text-sm font-medium font-body leading-relaxed">Cada foto es un checkpoint en nuestra aventura juntos.</p>
+                        </div>
+                        
+                        ${allImages.length === 0 ? `
+                        <div class="px-4 py-12 text-center">
+                            <span class="material-symbols-outlined text-6xl text-[#fbcfe8] mb-4">photo_library</span>
+                            <p class="text-[#be185d] font-bold">No hay imágenes aún</p>
+                            <p class="text-[#be185d]/60 text-sm mt-2">Agrega fotos a tus eventos para verlas aquí</p>
+                        </div>
+                        ` : `
+                        <div class="mt-4">
+                            <div class="flex items-center gap-3 px-4 py-2 mb-2">
+                                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-[#fbcfe8] to-transparent"></div>
+                                <h3 class="text-sm font-extrabold uppercase tracking-widest text-[#831843] bg-white px-3 py-1 rounded border border-[#fbcfe8] shadow-sm">Total: ${allImages.length} Fotos</h3>
+                                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-[#fbcfe8] to-transparent"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 px-4">
+                                ${allImages.map((img, idx) => `
+                                    <div class="group relative aspect-square bg-white rounded-lg border-2 border-[#fbcfe8] overflow-hidden shadow-[2px_2px_0px_0px_#fbcfe8] cursor-pointer" onclick="window.open('${img.src}', '_blank')">
+                                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('${img.src}');"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-t from-[#831843]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+                                            <p class="text-white text-xs font-bold truncate">${img.title}</p>
+                                            <p class="text-white/80 text-[10px]">${img.date}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        `}
+                    </main>
+                </div>`;
+                }
+            },
+            },
+
+            'adventure_detail': {
+            'adventure_detail': {
+                render: (app) => {
+                    const adv = app.currentAdventure || {};
+                    const comments = adv.comments || [];
+
+                    return `
+            < div class="bg-[#FFF0F5] text-[#4C1D3D] font-display overflow-x-hidden min-h-screen flex flex-col view-fade" >
+                    <header class="relative z-10 sticky top-0 bg-white/90 backdrop-blur-sm border-b-4 border-pink-200 p-4 pb-2 flex justify-between items-center">
+                        <button onclick="app.navigate('map')" class="flex size-10 items-center justify-center rounded bg-pink-50 hover:bg-pink-100 transition-colors text-[#DB2777]"><span class="material-symbols-outlined font-bold">arrow_back</span></button>
+                        <div class="flex flex-col items-center"><span class="text-[10px] uppercase tracking-widest text-[#F472B6] font-bold">Mundo 1-3</span><h2 class="text-sm font-bold leading-tight">Nuestra Historia</h2></div>
+                        <button class="flex size-10 items-center justify-center rounded bg-pink-50 hover:bg-pink-100 text-[#F472B6]"><span class="material-symbols-outlined filled">favorite</span></button>
+                    </header>
+                    <main class="relative z-10 flex-1 overflow-y-auto pb-72 no-scrollbar p-4">
+                        ${adv.image ? `<div class="relative rounded-lg border-4 border-[#F472B6]/40 overflow-hidden shadow-sm bg-white aspect-[4/3] mb-4">
+                            <div class="absolute inset-0 z-20 scanlines opacity-50"></div>
+                            <div class="w-full h-full bg-center bg-cover" style='background-image: url("${adv.image}");'></div>
+                        </div>` : ''}
+                        
+                        <!-- Image Gallery -->
+                        ${adv.images && adv.images.length > 0 ? `
+                        <div class="mb-4">
+                            <h3 class="text-sm font-bold text-[#831843] mb-2 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[#F472B6]">photo_library</span>
+                                Galería (${adv.images.length})
+                            </h3>
+                            <div class="grid grid-cols-3 gap-2">
+                                ${adv.images.map((img, idx) => `
+                                    <div class="aspect-square border-2 border-[#FBCFE8] rounded overflow-hidden bg-white">
+                                        <img src="${img}" class="w-full h-full object-cover cursor-pointer hover:opacity-80 transition-opacity" onclick="window.open('${img}', '_blank')">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+                        
+                        <!-- Add More Images Button -->
+                        <div class="mb-4">
+                            <input type="file" id="add-more-images" accept="image/*" multiple class="hidden">
+                            <label for="add-more-images" class="cursor-pointer inline-flex items-center gap-2 bg-[#FBCFE8] hover:bg-[#F9A8D4] text-[#831843] font-bold py-2 px-4 rounded-lg shadow-sm transition-colors text-sm">
+                                <span class="material-symbols-outlined text-lg">add_photo_alternate</span>
+                                Agregar más fotos
+                            </label>
+                            <div id="new-images-preview" class="mt-2 grid grid-cols-3 gap-2 hidden"></div>
+                        </div>
+                        
+                        <div class="border-l-4 border-[#F472B6] pl-4 py-1 mb-4">
+                            <p class="text-[#F472B6] text-xs font-bold font-mono tracking-widest mb-1 uppercase">FECHA: ${adv.date || 'N/A'} ${adv.location ? `<span class="ml-2 text-pink-300">|</span> <span class="ml-2 text-pink-300">LUGAR: ${adv.location}</span>` : ''}</p>
+                            <h1 class="text-2xl font-bold text-[#4C1D3D]">${adv.title || 'Sin título'}</h1>
+                        </div>
+                        <div class="relative bg-white p-5 rounded-lg shadow-sm border border-pink-100 mb-4">
+                            <p class="text-[#835973] text-base leading-relaxed font-normal">${adv.desc || 'Sin descripción disponible.'}</p>
+                            <div class="mt-6 flex gap-3 border-t border-pink-50 pt-4">
+                                <div class="flex items-center gap-1.5 px-3 py-1 bg-indigo-50 rounded text-xs font-bold text-indigo-600"><span class="material-symbols-outlined text-[16px]">favorite</span> +100 XP</div>
+                                <div class="flex items-center gap-1.5 px-3 py-1 bg-pink-50 rounded text-xs font-bold text-pink-800"><span class="material-symbols-outlined text-[16px]">favorite</span> +50 ♥</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comments Section -->
+                        <div class="space-y-4 mb-4">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="material-symbols-outlined text-[#F472B6]">chat</span>
+                                <h3 class="text-[#4C1D3D] font-bold text-sm uppercase tracking-wider">Comentarios</h3>
+                            </div>
+                            ${comments.map((comment, idx) => `
+                                <div class="flex gap-3 items-start ${comment.author === app.user.name ? 'flex-row-reverse' : ''}">
+                                    <div class="size-16 rounded-full overflow-hidden border-4 border-[#F472B6] shrink-0 shadow-lg">
+                                        <img src="${comment.author === 'Karla' && app.user.customAvatar ? app.user.customAvatar : comment.author === 'Javier' && app.user.customAvatar ? app.user.customAvatar : `https://api.dicebear.com/9.x/pixel-art/svg?seed=${comment.author}`}" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex-1 max-w-[75%]">
+                                        <div class="bg-[#EEF2FF] border-2 border-[#A5B4FC] rounded-lg p-3 relative">
+                                            <div class="absolute ${comment.author === app.user.name ? '-right-1' : '-left-1'} top-3 w-3 h-3 bg-[#EEF2FF] border-[#A5B4FC] ${comment.author === app.user.name ? 'border-r-2 border-t-2' : 'border-l-2 border-b-2'} transform rotate-45"></div>
+                                            <div class="flex justify-between items-start mb-1">
+                                                <div class="text-[11px] font-bold text-[#F472B6]">${comment.author}</div>
+                                                ${comment.author === app.user.name ? `<button onclick="app.deleteComment(${idx})" class="text-red-400 hover:text-red-600 p-1"><span class="material-symbols-outlined text-sm">delete</span></button>` : ''}
+                                            </div>
+                                            <p class="text-indigo-900 text-sm leading-relaxed">${comment.text}</p>
+                                            <div class="text-[9px] text-indigo-400 mt-1">${comment.date || 'Ahora'}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </main>
+                    
+                    <!--Add Comment Footer-- >
+            <footer class="fixed bottom-0 left-0 w-full z-20 bg-gradient-to-t from-[#FFF0F5] via-[#FFF0F5] to-transparent p-4 max-w-md mx-auto border-t border-pink-100">
+                <div class="bg-white border-2 border-[#F472B6] rounded-lg p-3 shadow-lg mb-2">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="size-8 rounded-full overflow-hidden border-2 border-[#F472B6]">
+                            <img src="https://api.dicebear.com/9.x/pixel-art/svg?seed=${app.user.name}" class="w-full h-full">
+                        </div>
+                        <span class="text-xs font-bold text-[#F472B6]">${app.user.name}</span>
+                    </div>
+                    <textarea id="comment-input" class="w-full bg-[#FFF0F5] border-2 border-pink-200 rounded px-3 py-2 text-sm focus:border-[#F472B6] focus:ring-0 outline-none resize-none" placeholder="Agrega un comentario..." rows="2"></textarea>
+                    <button id="add-comment-btn" class="mt-2 w-full bg-[#F472B6] hover:bg-[#DB2777] text-white font-bold py-2 px-4 rounded shadow-sm active:translate-y-0.5 transition-all text-sm flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-sm">send</span>
+                        Enviar Comentario
+                    </button>
+                </div>
+                <div class="flex gap-2">
+                    <button class="flex-1 bg-[#FEF9C3] border-b-4 border-[#FDE047] text-[#854D0E] py-3 rounded-lg font-bold text-sm uppercase active:translate-y-1 active:border-b-0 shadow-sm">Editar</button>
+                    <button class="flex-1 bg-[#F472B6] border-b-4 border-[#DB2777] text-white py-3 rounded-lg font-bold text-sm uppercase active:translate-y-1 active:border-b-0 shadow-sm">Compartir</button>
+                </div>
+            </footer>
+                </div > `;
+                },
+                afterRender: (app) => {
+                    const addBtn = document.getElementById('add-comment-btn');
+                    const input = document.getElementById('comment-input');
+                    const addImagesInput = document.getElementById('add-more-images');
+                    const newImagesPreview = document.getElementById('new-images-preview');
+
+                    // Handle adding more images
+                    if (addImagesInput && app.currentAdventure) {
+                        addImagesInput.addEventListener('change', (e) => {
+                            const files = Array.from(e.target.files).slice(0, 20);
+                            const newImages = [];
+
+                            if (files.length > 0) {
+                                newImagesPreview.classList.remove('hidden');
+                                newImagesPreview.innerHTML = '';
+                            }
+
+                            files.forEach((file) => {
+                                const reader = new FileReader();
+                                reader.onload = (event) => {
+                                    newImages.push(event.target.result);
+                                    const imgDiv = document.createElement('div');
+                                    imgDiv.className = 'relative aspect-square bg-white border-2 border-[#FBCFE8] rounded overflow-hidden';
+                                    imgDiv.innerHTML = `
+            < img src = "${event.target.result}" class="w-full h-full object-cover" >
+                <button type="button" onclick="this.parentElement.remove()" class="absolute top-1 right-1 bg-red-400 text-white rounded-full p-1 hover:bg-red-600">
+                    <span class="material-symbols-outlined text-xs">close</span>
+                </button>
+        `;
+                                    newImagesPreview.appendChild(imgDiv);
+                                };
+                                reader.readAsDataURL(file);
+                            });
+
+                            // Auto-save after all images are loaded
+                            setTimeout(() => {
+                                if (!app.currentAdventure.images) {
+                                    app.currentAdventure.images = [];
+                                }
+                                app.currentAdventure.images.push(...newImages);
+
+                                const advIndex = app.adventures.findIndex(a => a.id === app.currentAdventure.id);
+                                if (advIndex !== -1) {
+                                    app.adventures[advIndex] = app.currentAdventure;
+                                }
+
+                                app.saveData();
+                                app.showToast(`${ newImages.length } imagen(es) agregada(s)`);
+                                setTimeout(() => app.navigate('adventure_detail'), 1000);
+                            }, 1000);
+                        });
+                    }
+
+                    // Handle comments
+                    if (addBtn && input) {
+                        addBtn.addEventListener('click', () => {
+                            const text = input.value.trim();
+                            if (!text) return app.showToast('Escribe un comentario', 'error');
+
+                            if (!app.currentAdventure.comments) {
+                                app.currentAdventure.comments = [];
+                            }
+
+                            const newComment = {
+                                author: app.user.name,
+                                text: text,
+                                date: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                            };
+
+                            app.currentAdventure.comments.push(newComment);
+
+                            const advIndex = app.adventures.findIndex(a => a.id === app.currentAdventure.id);
+                            if (advIndex !== -1) {
+                                app.adventures[advIndex] = app.currentAdventure;
+                            }
+
+                            app.saveData();
+                            app.showToast('¡Comentario agregado!');
+                            app.navigate('adventure_detail');
+                        });
+                    }
+                }
+            },
+
+            'maintenance': {
+                render: (app) => `
+            < div class="relative flex h-full min-h-screen w-full flex-col bg-gradient-to-b from-[#FFF0F5] to-[#E0F7FA] border-x border-border-color view-fade" >
+                    <div class="absolute inset-0 z-10 scanlines pointer-events-none h-full w-full"></div>
+                    <header class="relative z-20 flex items-center justify-between p-4 pb-2 pt-6 bg-white/50 backdrop-blur-sm border-b border-border-color">
+                        <button onclick="app.navigate('home')" class="text-text-main hover:text-primary-dark transition-colors flex size-10 items-center justify-center rounded border-2 border-border-color bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] active:shadow-[inset_2px_2px_0px_0px_rgba(0,0,0,0.1)] active:translate-y-0.5"><span class="material-symbols-outlined">arrow_back</span></button>
+                        <div class="flex flex-col items-center">
+                            <h2 class="text-primary-dark text-xl font-vt font-bold tracking-widest uppercase mb-0.5 drop-shadow-sm">CONFIG. PREMIOS</h2>
+                            <div class="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full"></div>
+                        </div>
+                        <button class="text-text-main hover:text-success transition-colors flex size-10 items-center justify-center rounded border-2 border-border-color bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] active:shadow-[inset_2px_2px_0px_0px_rgba(0,0,0,0.1)] active:translate-y-0.5"><span class="material-symbols-outlined">add</span></button>
+                    </header>
+                    <main class="flex-1 flex flex-col relative z-20 px-4 pt-4 pb-8 gap-4 overflow-y-auto">
+                        <div class="bg-white border-2 border-border-color rounded-lg p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] relative overflow-hidden group">
+                            <div class="flex justify-between items-start mb-3 relative z-10">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 rounded bg-primary/20 border-2 border-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-primary-dark">favorite</span></div>
+                                    <div><h3 class="font-vt text-2xl leading-none text-text-main font-bold tracking-wide">TESORERÍA</h3><p class="text-[10px] text-text-main/60 font-sans uppercase tracking-wider font-bold">Gestión de Puntos de Amor</p></div>
+                                </div>
+                                <div class="flex flex-col items-end">
+                                    <div class="flex items-center gap-1 bg-pink-50 px-2 py-0.5 rounded border border-primary/50"><span class="material-symbols-outlined text-primary text-sm">favorite</span><span class="font-vt text-xl font-bold text-text-main leading-none pt-0.5">${app.user.lovePoints}</span></div>
+                                </div>
+                            </div>
+                            <div class="bg-background-light border-2 border-dashed border-border-color rounded p-3 flex flex-col gap-2 relative z-10">
+                                <label class="block text-[10px] font-bold text-text-main uppercase font-vt tracking-wide flex justify-between"><span>Añadir Puntos</span><span class="text-primary-dark">Max: 999</span></label>
+                                <div class="flex gap-2 flex-col sm:flex-row">
+                                    <input id="pts-in" class="flex-1 bg-white border-2 border-border-color focus:border-primary rounded px-2 py-1.5 text-lg focus:ring-0 outline-none font-vt text-text-main placeholder-text-main/30 transition-colors" placeholder="000" type="number"/>
+                                    <button onclick="app.addPts()" class="bg-primary hover:bg-primary-dark text-white border-2 border-primary-dark h-[40px] px-3 rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-1 shrink-0 w-full sm:w-auto"><span class="font-vt text-xl pt-1">AÑADIR</span></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            ${['Desayuno en la Cama', 'Noche de Cine', 'Masaje de Espalda'].map((prize, idx) => `
+                                <div class="group relative bg-white border-2 border-border-color rounded-lg p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] transition-all duration-200">
+                                    <div class="flex items-start gap-3">
+                                        <div class="size-12 rounded bg-${idx === 0 ? 'accent' : 'secondary'}/20 border-2 border-${idx === 0 ? 'accent' : 'secondary'} flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary-dark" style="font-size: 24px;">${['local_cafe', 'movie', 'spa'][idx]}</span></div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex justify-between items-start mb-1"><h3 class="font-vt text-2xl leading-none text-text-main font-bold truncate">${prize}</h3></div>
+                                            <p class="text-xs text-text-main/70 font-sans line-clamp-2">Vale por ${['un desayuno completo', 'elección libre de película', '30 minutos de masaje'][idx]}.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </main>
+                </div > `,
+                afterRender: (app) => {
+                    app.addPts = () => {
+                        const val = parseInt(document.getElementById('pts-in').value) || 0;
+                        if (val > 0) { app.user.lovePoints += val; app.showToast(`+ ${ val } Puntos!`); document.getElementById('pts-in').value = ''; }
+                    }
+                }
+            }
+        };
+
+        class App {
+            constructor() {
+                this.user = null;
+                this.adventures = [];
+                this.currentAdventure = null;
+                this.container = document.getElementById('router-view');
+                this.init();
+            }
+            init() {
+                this.loadData();
+                this.user ? this.navigate('home') : this.navigate('login');
+            }
+            loadData() {
+                const userData = localStorage.getItem('user');
+                const adventuresData = localStorage.getItem('adventures');
+
+                if (userData) {
+                    this.user = JSON.parse(userData);
+                }
+
+                if (adventuresData) {
+                    this.adventures = JSON.parse(adventuresData);
+                } else {
+                    // Initialize with default adventures
+                    this.adventures = [...ADVENTURES_DB];
+                }
+            }
+            saveData() {
+                localStorage.setItem('user', JSON.stringify(this.user));
+                localStorage.setItem('adventures', JSON.stringify(this.adventures));
+            }
+            navigate(name) {
+                this.container.innerHTML = VIEWS[name].render(this);
+                if (VIEWS[name].afterRender) VIEWS[name].afterRender(this);
+            }
+            viewAdventure(id) {
+                this.currentAdventure = this.adventures.find(a => a.id === id);
+                if (this.currentAdventure) {
+                    this.navigate('adventure_detail');
+                }
+            }
+            deleteAdventure(id) {
+                const adv = this.adventures.find(a => a.id === id);
+                if (!adv) return;
+
+                if (confirm(`¿Eliminar "${adv.title}" ?\n\n⚠️ Esta acción no se puede deshacer.`)) {
+                    if (confirm(`¿Estás SEGURO de eliminar "${adv.title}" ?\n\nSe perderán todas las fotos y datos asociados.`)) {
+                        this.adventures = this.adventures.filter(a => a.id !== id);
+                        this.saveData();
+                        this.showToast('Aventura eliminada');
+                        this.navigate('map');
+                    }
+                }
+            }
+            deleteComment(commentIndex) {
+                if (!this.currentAdventure) return;
+                if (confirm('¿Eliminar este comentario?')) {
+                    this.currentAdventure.comments.splice(commentIndex, 1);
+                    const advIndex = this.adventures.findIndex(a => a.id === this.currentAdventure.id);
+                    if (advIndex !== -1) {
+                        this.adventures[advIndex] = this.currentAdventure;
+                    }
+                    this.saveData();
+                    this.showToast('Comentario eliminado');
+                    this.navigate('adventure_detail');
+                }
+            }
+            logout() {
+                localStorage.removeItem('user');
+                localStorage.removeItem('adventures');
+                location.reload();
+            }
+            showToast(msg, type = 'info') {
+                const t = document.createElement('div');
+                t.className = `${ type === 'error' ? 'bg-red-400' : 'bg-secondary' } text - white px - 4 py - 2 rounded shadow animate - bounce text - xs font - bold font - pixel border - 2 border - white pointer - events - auto`;
+                t.innerText = msg;
+                document.getElementById('toast-container').appendChild(t);
+                setTimeout(() => t.remove(), 3000);
+            }
+        }
+        window.app = new App();
+    </script>
+</body>
+
+</html>
